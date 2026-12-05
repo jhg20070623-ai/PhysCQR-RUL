@@ -1,0 +1,144 @@
+{
+  "audit_date": "2026-12-04",
+  "expected_source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7",
+  "local_source_path": "C:\\Users\\jiang\\Desktop\\PhysCQR_RUL_v6_2\\gate4_10_variants\\physcqr_rul_v6_2_gate4.py",
+  "local_source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7",
+  "all_subsets_same_training_config": true,
+  "subsets": {
+    "FD001": {
+      "manifest_timestamp_utc": "2026-11-30T12:45:29Z",
+      "runtime_sec": 8889.77,
+      "source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7",
+      "python_version": "3.13.18",
+      "torch_version": "2.11.0+cpu",
+      "device": "cpu",
+      "cpu_count": 4,
+      "test_engines_per_seed": [
+        100
+      ],
+      "clusters_per_seed": [
+        1
+      ],
+      "stage2_best_epoch_rows": 5,
+      "stage_rules": [
+        "best_all",
+        "best_stage1",
+        "best_stage2",
+        "last_ep"
+      ],
+      "table1b_rows": 40,
+      "table1c_rows": 40,
+      "zip_entries": 269,
+      "predictions": 50,
+      "epoch_logs": 50,
+      "best_checkpoints": 50,
+      "checkpoint_meta": 50,
+      "table4_rows": 50,
+      "table5_rows": 400,
+      "zip_bytes": 28477858,
+      "zip_sha256": "ff59deb48902e159a0be5aebda423b5f903c453963cfe11b2bf0ded88ac610d6"
+    },
+    "FD002": {
+      "manifest_timestamp_utc": "2026-12-01T14:56:51Z",
+      "runtime_sec": 27575.94,
+      "source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7",
+      "python_version": "3.13.18",
+      "torch_version": "2.11.0+cpu",
+      "device": "cpu",
+      "cpu_count": 4,
+      "test_engines_per_seed": [
+        259
+      ],
+      "clusters_per_seed": [
+        6
+      ],
+      "stage2_best_epoch_rows": 4,
+      "stage_rules": [
+        "best_all",
+        "best_stage1",
+        "best_stage2",
+        "last_ep"
+      ],
+      "table1b_rows": 40,
+      "table1c_rows": 40,
+      "zip_entries": 269,
+      "predictions": 50,
+      "epoch_logs": 50,
+      "best_checkpoints": 50,
+      "checkpoint_meta": 50,
+      "table4_rows": 300,
+      "table5_rows": 400,
+      "zip_bytes": 28962477,
+      "zip_sha256": "86d4b140dc42a0fb20b83d32dc11c4ec26273087ab7abe8e5e737682919ef87b"
+    },
+    "FD003": {
+      "manifest_timestamp_utc": "2026-12-02T09:58:01Z",
+      "runtime_sec": 8034.06,
+      "source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7",
+      "python_version": "3.13.18",
+      "torch_version": "2.11.0+cpu",
+      "device": "cpu",
+      "cpu_count": 4,
+      "test_engines_per_seed": [
+        100
+      ],
+      "clusters_per_seed": [
+        1
+      ],
+      "stage2_best_epoch_rows": 3,
+      "stage_rules": [
+        "best_all",
+        "best_stage1",
+        "best_stage2",
+        "last_ep"
+      ],
+      "table1b_rows": 40,
+      "table1c_rows": 40,
+      "zip_entries": 269,
+      "predictions": 50,
+      "epoch_logs": 50,
+      "best_checkpoints": 50,
+      "checkpoint_meta": 50,
+      "table4_rows": 50,
+      "table5_rows": 400,
+      "zip_bytes": 28481494,
+      "zip_sha256": "dc13a5bb81d8aefc2505ae22d6695096f422513eb3bae59e42dc3f6cd5e3ede7"
+    },
+    "FD004": {
+      "manifest_timestamp_utc": "2026-12-03T17:04:56Z",
+      "runtime_sec": 31796.93,
+      "source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7",
+      "python_version": "3.13.18",
+      "torch_version": "2.11.0+cpu",
+      "device": "cpu",
+      "cpu_count": 4,
+      "test_engines_per_seed": [
+        248
+      ],
+      "clusters_per_seed": [
+        6
+      ],
+      "stage2_best_epoch_rows": 2,
+      "stage_rules": [
+        "best_all",
+        "best_stage1",
+        "best_stage2",
+        "last_ep"
+      ],
+      "table1b_rows": 40,
+      "table1c_rows": 40,
+      "zip_entries": 269,
+      "predictions": 50,
+      "epoch_logs": 50,
+      "best_checkpoints": 50,
+      "checkpoint_meta": 50,
+      "table4_rows": 300,
+      "table5_rows": 400,
+      "zip_bytes": 28926203,
+      "zip_sha256": "878a7df595e05383d7503805d70206b06ef3c4c0233d54dc50dbcce49c77c3c8"
+    }
+  },
+  "combined_rows": 200,
+  "combined_unique_keys": 200,
+  "errors": []
+}

@@ -1,0 +1,316 @@
+{
+  "gate": "Gate-5 inference-only final supplement",
+  "timestamp_local": "2026-12-04 23:44:50",
+  "python_version": "3.14.3",
+  "torch_version": "2.12.1+cpu",
+  "device": "cpu",
+  "source_file": "C:\\Users\\jiang\\Desktop\\PhysCQR_RUL_v6_2\\gate4_10_variants\\physcqr_rul_v6_2_gate4.py",
+  "source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7",
+  "source_data_dir": "C:\\Users\\jiang\\Desktop\\PhysCQR_RUL_v6_2\\cmapss_data\\CMaps",
+  "source_data_license": "Kaggle dataset behrad3d/nasa-cmaps (CC0-1.0)",
+  "training_calls_blocked": true,
+  "training_executed": false,
+  "optimizer_created": false,
+  "gate4_archives_modified": false,
+  "gate4_archives": {
+    "FD001": {
+      "path": "C:\\Users\\jiang\\Desktop\\PhysCQR_RUL_v6_2\\gate4_10_variants\\kaggle_output_FD001_final\\physcqr_v6_2_gate4_FD001.zip",
+      "sha256": "ff59deb48902e159a0be5aebda423b5f903c453963cfe11b2bf0ded88ac610d6",
+      "source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7"
+    },
+    "FD002": {
+      "path": "C:\\Users\\jiang\\Desktop\\PhysCQR_RUL_v6_2\\gate4_10_variants\\kaggle_output_FD002_live\\physcqr_v6_2_gate4_FD002.zip",
+      "sha256": "86d4b140dc42a0fb20b83d32dc11c4ec26273087ab7abe8e5e737682919ef87b",
+      "source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7"
+    },
+    "FD003": {
+      "path": "C:\\Users\\jiang\\Desktop\\PhysCQR_RUL_v6_2\\gate4_10_variants\\kaggle_output_FD003_v2\\physcqr_v6_2_gate4_FD003.zip",
+      "sha256": "dc13a5bb81d8aefc2505ae22d6695096f422513eb3bae59e42dc3f6cd5e3ede7",
+      "source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7"
+    },
+    "FD004": {
+      "path": "C:\\Users\\jiang\\Desktop\\PhysCQR_RUL_v6_2\\gate4_10_variants\\kaggle_output_FD004_v2\\physcqr_v6_2_gate4_FD004.zip",
+      "sha256": "878a7df595e05383d7503805d70206b06ef3c4c0233d54dc50dbcce49c77c3c8",
+      "source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7"
+    }
+  },
+  "checkpoint_sha256": {
+    "FD001|42|A0_iTransformer": "cd4f080c1307f24746abe884227cc93644234b7bb5c2f335ad0eafe536bb1098",
+    "FD001|42|A5_GasBias_FiLM_Phys": "53a47dd9cc953b4aae79a18d0c8ebf0d05177be3f6e3e6a26df4275d2c645826",
+    "FD001|102|A0_iTransformer": "cf2890002b85f0dbf51fc6af35b5349d4f3b433dfc5c6515df3c743982a124c7",
+    "FD001|102|A5_GasBias_FiLM_Phys": "5459712a7fb336b56dce3b4d864d8a4991e9a039d718b714c22d09054cd6d83c",
+    "FD001|202|A0_iTransformer": "3ad9854151019b4626e0295d9a4827dca109c2e182f3ecbf7118a8ea2bb7984b",
+    "FD001|202|A5_GasBias_FiLM_Phys": "4102425ddc84d1f703e379a13cf94b9b236ec8a8592ceb23d7bf044f28b5d559",
+    "FD001|302|A0_iTransformer": "1080d6758e8f12ceb4f809a34548ec84bfe4f4ff0df99684918332919ec852c4",
+    "FD001|302|A5_GasBias_FiLM_Phys": "b9bddd9b2198279e2bcafb84e65bd813fa5d1c829aa08b931ca8cc0d0fe1bd12",
+    "FD001|402|A0_iTransformer": "3e3103f8aaf75f9081963188c9a5e4bee9724bbf0a2246c8bd5d42e235b0a29d",
+    "FD001|402|A5_GasBias_FiLM_Phys": "7d0185dcd619f3db42bf6258f78786b0042b8933b175ca563693fb62e850f7df",
+    "FD002|42|A0_iTransformer": "4afb7f7551314c64ce885bb63895e76bef7d583b42fa84b0d6bb25f349a30803",
+    "FD002|42|A5_GasBias_FiLM_Phys": "b68ca693a9c5efe5dadf5295dc1136af9a3c81c2d6082683d5f9a15c0e6b6079",
+    "FD002|102|A0_iTransformer": "d0f0568ed7fce30bd98e4c448287178846bdc90e2f99b7b52e76ae26b3b711e8",
+    "FD002|102|A5_GasBias_FiLM_Phys": "ad0ea3eaa08a6e6b5d35bd46e23eb5bcad07873c6496f1ab6aaf20c8f63e87cf",
+    "FD002|202|A0_iTransformer": "28445050400c980587a77d4bc5633f9a2f72efe1da06ba50887981c750af0592",
+    "FD002|202|A5_GasBias_FiLM_Phys": "9e6826c3d113667ca6518a94ebdc4ee9c96a917dda89a1edea2c4c5f4d0fdbf7",
+    "FD002|302|A0_iTransformer": "dee04f1cdb13d97011a794288aedb87d2627bcf418b3cde29ba27d6345ae1cc5",
+    "FD002|302|A5_GasBias_FiLM_Phys": "b47747e74608c55f9001467e79c6ab4e24e2ed08ce4f08548661b8b8de459a78",
+    "FD002|402|A0_iTransformer": "1888b8db16a7faa284f39d6fa80adfe77a68f52d47ac5d272a86b921dcc22167",
+    "FD002|402|A5_GasBias_FiLM_Phys": "39b2f1cf1f3255d825b523f936705a13b3b5037f00a548bb1e819f897dbc8c80",
+    "FD003|42|A0_iTransformer": "8f59b3ea0fefaaf3fdb65b4133eb0f2135205cc9695632d53eab97bfc037f711",
+    "FD003|42|A5_GasBias_FiLM_Phys": "b269ab418ab92c1e8a26b04c2e68ba5d3635bb89e80d59348578bf4a691d2172",
+    "FD003|102|A0_iTransformer": "d8520c0e99ea3a90dc7ac9222a72de1363dc6ad079139144e81b0fd6d3966883",
+    "FD003|102|A5_GasBias_FiLM_Phys": "55ef8581b80faaf8bc2679c3b7fbb6406c7dc66d806bae1775887c41de418fd6",
+    "FD003|202|A0_iTransformer": "e7dfc98dec660393eb48735e92b9d323977f425e1685062af2f44dd9830f3fb2",
+    "FD003|202|A5_GasBias_FiLM_Phys": "4518b4ef05f1fc238167b5e83493373bbcfef314003c2a0a1f26338fab08aaa0",
+    "FD003|302|A0_iTransformer": "240d26578210c8c9fe63370bfc13b240a48b12b42f510035a3faf87bde52f8b3",
+    "FD003|302|A5_GasBias_FiLM_Phys": "ed385c7501899b4c7a771488d02037415743fe8ace8b285fe5ed0071cfe1a632",
+    "FD003|402|A0_iTransformer": "1a83153a834087efa078104eefb24e8e30685346588d4f6f1d1ead8479df0fb5",
+    "FD003|402|A5_GasBias_FiLM_Phys": "8051f6b7f13960710831490b157b466ec7abe5c74d8d1ae767b9a81307b185fd",
+    "FD004|42|A0_iTransformer": "9a526a6edc778c4b8b32b83d259cd8ad1fc15ba5016e2d54955fb701358a8efe",
+    "FD004|42|A5_GasBias_FiLM_Phys": "77ec643074c3692d751db26dd9499d4a4c748d196fef059345d3f74a2be2b2f3",
+    "FD004|102|A0_iTransformer": "73960bad56f422b840fb596c2830f2fd343ad2ef82ab12ba8c92d737d2291324",
+    "FD004|102|A5_GasBias_FiLM_Phys": "555117ef70ffb398e7f1fbef76d2af58e5b3144c5109c15d1ee7cff56fdddadf",
+    "FD004|202|A0_iTransformer": "d1529a568b7d04a8efa6321bcc3281a7e8f408f2ff74f604e342158470c88181",
+    "FD004|202|A5_GasBias_FiLM_Phys": "319d816a37d11ed154db47fbf48cfe6c75c41af9f9f004f037274adb02373044",
+    "FD004|302|A0_iTransformer": "e85bbe0c99dac89008ce02e71451e1b4d8e59409ad94045abc59d225d3241f99",
+    "FD004|302|A5_GasBias_FiLM_Phys": "d353924ff4be206317950b9b6d0084930608ca8aaf9594e8926dfae34439a498",
+    "FD004|402|A0_iTransformer": "2e57798c0c7cd7d7037b734cdc654616f76b0f18a910857145a4f542809593d9",
+    "FD004|402|A5_GasBias_FiLM_Phys": "d05abdf2928c00ecb14dd73e395124c5e82812025d051e7dfd40e9995fa11a55"
+  },
+  "seeds": [
+    42,
+    102,
+    202,
+    302,
+    402
+  ],
+  "subsets": [
+    "FD001",
+    "FD002",
+    "FD003",
+    "FD004"
+  ],
+  "cross_domain_pairs": [
+    [
+      "FD001",
+      "FD002"
+    ],
+    [
+      "FD001",
+      "FD003"
+    ],
+    [
+      "FD003",
+      "FD004"
+    ]
+  ],
+  "split_restoration": [
+    {
+      "Subset": "FD001",
+      "Seed": 42,
+      "N_Train_Engines": 65,
+      "N_Val_Engines": 15,
+      "N_Cal_Engines": 20,
+      "Split_Manifest_SHA256": "628ea4deb898375887e0f895d9dc38888bc984788a1ca8092c92b6b61d796361"
+    },
+    {
+      "Subset": "FD001",
+      "Seed": 102,
+      "N_Train_Engines": 65,
+      "N_Val_Engines": 15,
+      "N_Cal_Engines": 20,
+      "Split_Manifest_SHA256": "7d305e52d3c09aa69d79ac5fc2f207b538270de8990aa3bc2f71d05b1f9ab2d6"
+    },
+    {
+      "Subset": "FD001",
+      "Seed": 202,
+      "N_Train_Engines": 65,
+      "N_Val_Engines": 15,
+      "N_Cal_Engines": 20,
+      "Split_Manifest_SHA256": "04811a4e2809d680cdbde40de4ffb497c9938c96537ff6d4a28aee2a827e64a5"
+    },
+    {
+      "Subset": "FD001",
+      "Seed": 302,
+      "N_Train_Engines": 65,
+      "N_Val_Engines": 15,
+      "N_Cal_Engines": 20,
+      "Split_Manifest_SHA256": "5d2a2839f2c1cd124fec2409d5da7d2043374975c8763361f9e6460c005281a7"
+    },
+    {
+      "Subset": "FD001",
+      "Seed": 402,
+      "N_Train_Engines": 65,
+      "N_Val_Engines": 15,
+      "N_Cal_Engines": 20,
+      "Split_Manifest_SHA256": "3f3c1786073f311da6abe9148f7a67635b53b10a5504f4934d35e2933097594c"
+    },
+    {
+      "Subset": "FD002",
+      "Seed": 42,
+      "N_Train_Engines": 169,
+      "N_Val_Engines": 39,
+      "N_Cal_Engines": 52,
+      "Split_Manifest_SHA256": "581db92930d69e1870d14650e3945dd1fb73b970dee1e3193296bcb00b7fef13"
+    },
+    {
+      "Subset": "FD002",
+      "Seed": 102,
+      "N_Train_Engines": 169,
+      "N_Val_Engines": 39,
+      "N_Cal_Engines": 52,
+      "Split_Manifest_SHA256": "900eb9912add1ef6a42f4b641e740bc6239633f77b9f7e6342f1523c1e96b4be"
+    },
+    {
+      "Subset": "FD002",
+      "Seed": 202,
+      "N_Train_Engines": 169,
+      "N_Val_Engines": 39,
+      "N_Cal_Engines": 52,
+      "Split_Manifest_SHA256": "dcebfabd745914aff90e99c9a2b70a8875631331d399471d7ecc4e5b24906ffc"
+    },
+    {
+      "Subset": "FD002",
+      "Seed": 302,
+      "N_Train_Engines": 169,
+      "N_Val_Engines": 39,
+      "N_Cal_Engines": 52,
+      "Split_Manifest_SHA256": "3a1d12f30c64eee4b4949ab525e09f90993ca1ff7bef1f67d0401dd1434a0e32"
+    },
+    {
+      "Subset": "FD002",
+      "Seed": 402,
+      "N_Train_Engines": 169,
+      "N_Val_Engines": 39,
+      "N_Cal_Engines": 52,
+      "Split_Manifest_SHA256": "7cfffaf67e402f46484eff75827e7e5d481e1fdc3527898964b12ed575a18aff"
+    },
+    {
+      "Subset": "FD003",
+      "Seed": 42,
+      "N_Train_Engines": 65,
+      "N_Val_Engines": 15,
+      "N_Cal_Engines": 20,
+      "Split_Manifest_SHA256": "628ea4deb898375887e0f895d9dc38888bc984788a1ca8092c92b6b61d796361"
+    },
+    {
+      "Subset": "FD003",
+      "Seed": 102,
+      "N_Train_Engines": 65,
+      "N_Val_Engines": 15,
+      "N_Cal_Engines": 20,
+      "Split_Manifest_SHA256": "7d305e52d3c09aa69d79ac5fc2f207b538270de8990aa3bc2f71d05b1f9ab2d6"
+    },
+    {
+      "Subset": "FD003",
+      "Seed": 202,
+      "N_Train_Engines": 65,
+      "N_Val_Engines": 15,
+      "N_Cal_Engines": 20,
+      "Split_Manifest_SHA256": "04811a4e2809d680cdbde40de4ffb497c9938c96537ff6d4a28aee2a827e64a5"
+    },
+    {
+      "Subset": "FD003",
+      "Seed": 302,
+      "N_Train_Engines": 65,
+      "N_Val_Engines": 15,
+      "N_Cal_Engines": 20,
+      "Split_Manifest_SHA256": "5d2a2839f2c1cd124fec2409d5da7d2043374975c8763361f9e6460c005281a7"
+    },
+    {
+      "Subset": "FD003",
+      "Seed": 402,
+      "N_Train_Engines": 65,
+      "N_Val_Engines": 15,
+      "N_Cal_Engines": 20,
+      "Split_Manifest_SHA256": "3f3c1786073f311da6abe9148f7a67635b53b10a5504f4934d35e2933097594c"
+    },
+    {
+      "Subset": "FD004",
+      "Seed": 42,
+      "N_Train_Engines": 162,
+      "N_Val_Engines": 37,
+      "N_Cal_Engines": 50,
+      "Split_Manifest_SHA256": "fa3041f9a03ff85bd16511ef7e2994669a9bff3f95863950036fa648b679151b"
+    },
+    {
+      "Subset": "FD004",
+      "Seed": 102,
+      "N_Train_Engines": 162,
+      "N_Val_Engines": 37,
+      "N_Cal_Engines": 50,
+      "Split_Manifest_SHA256": "b0d5497d6daeb3142595741bcc3539aa4bfcad1645c9d40ddedfb43f21a26563"
+    },
+    {
+      "Subset": "FD004",
+      "Seed": 202,
+      "N_Train_Engines": 162,
+      "N_Val_Engines": 37,
+      "N_Cal_Engines": 50,
+      "Split_Manifest_SHA256": "1f3f86953b98e01364d2d68d3969cc45a35b4029de6d697eaeb562045ac1150c"
+    },
+    {
+      "Subset": "FD004",
+      "Seed": 302,
+      "N_Train_Engines": 162,
+      "N_Val_Engines": 37,
+      "N_Cal_Engines": 50,
+      "Split_Manifest_SHA256": "416d0c54968e785d3bac59675b80543f1394cfe1fa16dd11d5726ac7605c30ec"
+    },
+    {
+      "Subset": "FD004",
+      "Seed": 402,
+      "N_Train_Engines": 162,
+      "N_Val_Engines": 37,
+      "N_Cal_Engines": 50,
+      "Split_Manifest_SHA256": "221d7f73f29b230a2ad1418ee0049a4513412f197cb7008e2e75d683c8ca4b9f"
+    }
+  ],
+  "expected_row_counts": {
+    "uq_rows": 560,
+    "guard_rows": 140,
+    "cross_metric_rows": 120,
+    "cross_diagnostic_rows": 30,
+    "clip_sensor_rows": 210
+  },
+  "actual_row_counts": {
+    "uq_rows": 560,
+    "guard_rows": 140,
+    "cross_metric_rows": 120,
+    "cross_diagnostic_rows": 30,
+    "clip_sensor_rows": 210
+  },
+  "protocol": {
+    "normalizer_fit": "source-domain train units from exact Gate-4 split_manifest only",
+    "shift_probe_fit": "source-domain train windows and source-domain validation endpoints only",
+    "calibration": "source-domain calibration units from exact Gate-4 split_manifest only",
+    "target_train_used_for_cross_domain_fitting": false,
+    "target_train_access_note": "A subset's train file is opened only when that subset is separately processed as an in-domain source for its own UQ/Guard audit; it is never used for another source's cross-domain fitting, calibration, or prediction.",
+    "target_labels_used_for": "final evaluation metrics only",
+    "target_transform": "source-fitted op scaler, source-fitted KMeans and source sensor scalers; [-6,6] clipping audited before clipping",
+    "cross_domain_methods": [
+      "raw_qr",
+      "shift_only",
+      "crc_only",
+      "shift_plus_crc"
+    ],
+    "uq_guard_model": "A5_GasBias_FiLM_Phys",
+    "uq_protocols": [
+      "Inductive",
+      "Transductive"
+    ],
+    "sensor_faults": [
+      "clean",
+      "spike_15",
+      "drift_20",
+      "dropout_20"
+    ],
+    "mc25": false,
+    "checkpoint_selection": "Gate-4 best_all checkpoints loaded unchanged; no test-based selection"
+  },
+  "elapsed_sec": 262.26,
+  "gate5_runner_path": "C:\\Users\\jiang\\Desktop\\PhysCQR_RUL_v6_2\\gate4_10_variants\\inference_only_gate5.py",
+  "gate5_runner_sha256": "5758f8f2eee3c773503e0ffb0ce0d32d68a8a3d1dac19d782c5c53939594287d",
+  "audit_report_path": "C:\\Users\\jiang\\Desktop\\PhysCQR_RUL_v6_2\\gate5_inference_only_20261204\\GATE5_RESULTS_AUDIT_20261204.md",
+  "audit_report_sha256": "c424b77eec3958d42791fa72e61f6fb2293da33205806c04ce50c34d47f661b4",
+  "final_disposition": "PASS: freeze experiments; proceed to RESS Methods/Results"
+}

@@ -1,0 +1,221 @@
+{
+  "version": "v6.2_gate4_10variants_audit1",
+  "timestamp_utc": "2026-12-01T14:56:51Z",
+  "source_file": "physcqr_rul_v6_2_gate4_FD002.py",
+  "source_sha256": "c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7",
+  "python_version": "3.13.18",
+  "torch_version": "2.11.0+cpu",
+  "has_sklearn": true,
+  "device": "cpu",
+  "cpu_count": 4,
+  "total_wall_sec": 27575.94,
+  "config": {
+    "data_dir": "",
+    "output_dir": "/kaggle/working/physcqr_v6_2_gate4_FD002",
+    "subsets": [
+      "FD002"
+    ],
+    "seeds": [
+      42,
+      102,
+      202,
+      302,
+      402
+    ],
+    "variants": [
+      "A0_iTransformer",
+      "A1_SoftGasBias",
+      "A2_RegimeFiLM",
+      "A3_TwoSidedPhys",
+      "A4_GasBias_FiLM",
+      "A5_GasBias_FiLM_Phys",
+      "A6_Full_AsymFT",
+      "A7_RandomTopology",
+      "A1_RandTopo",
+      "A5_NoFiLM"
+    ],
+    "window_size": 30,
+    "rul_cap": 125,
+    "batch_size": 128,
+    "epochs_stage1": 20,
+    "epochs_stage2": 5,
+    "lr": 0.0015,
+    "weight_decay": 0.0001,
+    "d_model": 64,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "val_ratio": 0.15,
+    "cal_ratio": 0.2,
+    "min_calibration_engines": 20,
+    "alpha": 0.1,
+    "alpha_lower_global": 0.03,
+    "crc_risk": 0.1,
+    "crc_risk_grid": [
+      0.02,
+      0.05,
+      0.1
+    ],
+    "crc_tau": 20.0,
+    "lambda_mono": 0.4,
+    "lambda_rate": 0.2,
+    "lambda_asym": 0.05,
+    "shift_gamma_lo": 0.5,
+    "shift_gamma_hi": 0.15,
+    "mc_passes": 25,
+    "run_uq_and_guard": false,
+    "run_mc25_supplement": false,
+    "resume": true,
+    "force_cpu": true
+  },
+  "runs": [
+    {
+      "subset": "FD002",
+      "seed": 42,
+      "n_train_engines": 169,
+      "n_val_engines": 39,
+      "n_cal_engines": 52,
+      "n_test_engines": 259,
+      "n_clusters": 6,
+      "random_topology_diag": {
+        "n_undirected_edges": 48,
+        "accepted_swaps": 742,
+        "offdiag_hamming_diff": 76,
+        "degree_exact_match": 1
+      },
+      "shared_init_max_diff": {
+        "A0_iTransformer": 0.0,
+        "A1_SoftGasBias": 0.0,
+        "A2_RegimeFiLM": 0.0,
+        "A3_TwoSidedPhys": 0.0,
+        "A4_GasBias_FiLM": 0.0,
+        "A5_GasBias_FiLM_Phys": 0.0,
+        "A6_Full_AsymFT": 0.0,
+        "A7_RandomTopology": 0.0,
+        "A1_RandTopo": 0.0,
+        "A5_NoFiLM": 0.0
+      }
+    },
+    {
+      "subset": "FD002",
+      "seed": 102,
+      "n_train_engines": 169,
+      "n_val_engines": 39,
+      "n_cal_engines": 52,
+      "n_test_engines": 259,
+      "n_clusters": 6,
+      "random_topology_diag": {
+        "n_undirected_edges": 48,
+        "accepted_swaps": 732,
+        "offdiag_hamming_diff": 72,
+        "degree_exact_match": 1
+      },
+      "shared_init_max_diff": {
+        "A0_iTransformer": 0.0,
+        "A1_SoftGasBias": 0.0,
+        "A2_RegimeFiLM": 0.0,
+        "A3_TwoSidedPhys": 0.0,
+        "A4_GasBias_FiLM": 0.0,
+        "A5_GasBias_FiLM_Phys": 0.0,
+        "A6_Full_AsymFT": 0.0,
+        "A7_RandomTopology": 0.0,
+        "A1_RandTopo": 0.0,
+        "A5_NoFiLM": 0.0
+      }
+    },
+    {
+      "subset": "FD002",
+      "seed": 202,
+      "n_train_engines": 169,
+      "n_val_engines": 39,
+      "n_cal_engines": 52,
+      "n_test_engines": 259,
+      "n_clusters": 6,
+      "random_topology_diag": {
+        "n_undirected_edges": 48,
+        "accepted_swaps": 782,
+        "offdiag_hamming_diff": 80,
+        "degree_exact_match": 1
+      },
+      "shared_init_max_diff": {
+        "A0_iTransformer": 0.0,
+        "A1_SoftGasBias": 0.0,
+        "A2_RegimeFiLM": 0.0,
+        "A3_TwoSidedPhys": 0.0,
+        "A4_GasBias_FiLM": 0.0,
+        "A5_GasBias_FiLM_Phys": 0.0,
+        "A6_Full_AsymFT": 0.0,
+        "A7_RandomTopology": 0.0,
+        "A1_RandTopo": 0.0,
+        "A5_NoFiLM": 0.0
+      }
+    },
+    {
+      "subset": "FD002",
+      "seed": 302,
+      "n_train_engines": 169,
+      "n_val_engines": 39,
+      "n_cal_engines": 52,
+      "n_test_engines": 259,
+      "n_clusters": 6,
+      "random_topology_diag": {
+        "n_undirected_edges": 48,
+        "accepted_swaps": 750,
+        "offdiag_hamming_diff": 88,
+        "degree_exact_match": 1
+      },
+      "shared_init_max_diff": {
+        "A0_iTransformer": 0.0,
+        "A1_SoftGasBias": 0.0,
+        "A2_RegimeFiLM": 0.0,
+        "A3_TwoSidedPhys": 0.0,
+        "A4_GasBias_FiLM": 0.0,
+        "A5_GasBias_FiLM_Phys": 0.0,
+        "A6_Full_AsymFT": 0.0,
+        "A7_RandomTopology": 0.0,
+        "A1_RandTopo": 0.0,
+        "A5_NoFiLM": 0.0
+      }
+    },
+    {
+      "subset": "FD002",
+      "seed": 402,
+      "n_train_engines": 169,
+      "n_val_engines": 39,
+      "n_cal_engines": 52,
+      "n_test_engines": 259,
+      "n_clusters": 6,
+      "random_topology_diag": {
+        "n_undirected_edges": 48,
+        "accepted_swaps": 793,
+        "offdiag_hamming_diff": 76,
+        "degree_exact_match": 1
+      },
+      "shared_init_max_diff": {
+        "A0_iTransformer": 0.0,
+        "A1_SoftGasBias": 0.0,
+        "A2_RegimeFiLM": 0.0,
+        "A3_TwoSidedPhys": 0.0,
+        "A4_GasBias_FiLM": 0.0,
+        "A5_GasBias_FiLM_Phys": 0.0,
+        "A6_Full_AsymFT": 0.0,
+        "A7_RandomTopology": 0.0,
+        "A1_RandTopo": 0.0,
+        "A5_NoFiLM": 0.0
+      }
+    }
+  ],
+  "protocol_notes": [
+    "Frozen P3 weights: lambda_mono=0.40, lambda_rate=0.20; all Gate-3 hyperparameters are unchanged.",
+    "A1_RandTopo changes only the topology relative to A1_SoftGasBias (GasBias on; FiLM and physics off).",
+    "A5_NoFiLM removes only FiLM relative to A5_GasBias_FiLM_Phys (GasBias and physics retained).",
+    "A6_Full_AsymFT remains a negative ablation control; A5 vs A6 stage-matched comparison is retained.",
+    "A5 vs A5_NoFiLM stage-matched checkpoints are written to table1c_a5_vs_a5_no_film_stage_matched.csv.",
+    "Gate-4 main runs should use --no_mc25 --no_uq_guard; MC25 and UQ/Guard remain separate supplements.",
+    "equal_width_cal_matched_inductive computes target MPIW strictly on calibration predictions under frozen parameters.",
+    "equal_width_test_posthoc is flagged PostHoc_Diagnostic_Only=True.",
+    "CRC controls expected normalized late-warning severity under exchangeability, not 90% coverage or arbitrary shift.",
+    "Sensor Guard is OFF by default; Table 3 reports full positive and negative trade-offs.",
+    "Sim_PdM_Cost_Hypothetical is a hypothetical cost model simulation, not real airline maintenance cost."
+  ]
+}
