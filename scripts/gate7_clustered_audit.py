@@ -75,6 +75,38 @@ def stratified_clustered_bootstrap_rmse_diff(sub_sq_a: dict, sub_sq_b: dict, n_b
     return point, float(np.quantile(boot_macro, 0.025)), float(np.quantile(boot_macro, 0.975))
 
 
+def stratified_clustered_bootstrap_cvar5_diff(sub_dep_a: dict, sub_dep_b: dict, n_boot: int = 10000, seed: int = 20261206):
+    """
+    Exact stratified engine-clustered Bootstrap 95% CI for Late_CVaR_5pct difference (A - B).
+    sub_dep_a / sub_dep_b: {subset_name: 2D array (5_seeds, N_engines) of late depths max(0, L - y)}.
+    """
+    import math
+    rng = np.random.default_rng(seed)
+    subsets = sorted(sub_dep_a.keys())
+    pt_diffs = []
+    for s in subsets:
+        a, b = sub_dep_a[s], sub_dep_b[s]
+        k = max(1, int(math.ceil(0.05 * a.shape[1])))
+        ca = np.sort(a, axis=1)[:, -k:].mean(axis=1).mean()
+        cb = np.sort(b, axis=1)[:, -k:].mean(axis=1).mean()
+        pt_diffs.append(ca - cb)
+    point = float(np.mean(pt_diffs))
+
+    boot_macro = np.zeros(n_boot, dtype=np.float64)
+    for s in subsets:
+        a, b = sub_dep_a[s], sub_dep_b[s]
+        n = a.shape[1]
+        k = max(1, int(math.ceil(0.05 * n)))
+        chunk = 1000
+        for st in range(0, n_boot, chunk):
+            ed = min(n_boot, st + chunk)
+            idx = rng.integers(0, n, size=(ed - st, n))
+            sa = np.sort(a[:, idx], axis=2)[:, :, -k:].mean(axis=2).mean(axis=0)
+            sb = np.sort(b[:, idx], axis=2)[:, :, -k:].mean(axis=2).mean(axis=0)
+            boot_macro[st:ed] += (sa - sb) / len(subsets)
+    return point, float(np.quantile(boot_macro, 0.025)), float(np.quantile(boot_macro, 0.975))
+
+
 def main() -> None:
     t0 = time.perf_counter()
     cfg = g4.Config()
@@ -191,6 +223,13 @@ def main() -> None:
 
     pt_r, lo_r, hi_r = stratified_clustered_bootstrap_rmse_diff(store["nf_sqerr"], store["a0_sqerr"], n_boot=10000, seed=20261206)
     boot_rows.append({"Contrast": "A5_NoFiLM vs A0 (RMSE diff)", "N_Independent_Engines": total_engines, "N_Boot": 10000, "Seed": 20261206, "Macro_Diff": pt_r, "CI95_Lo": lo_r, "CI95_Hi": hi_r})
+
+    for cname, kb in (
+        ("A5_NoFiLM Shift+CRC vs Inductive Equal-Width (Late_CVaR_5pct)", "nf_eq_ind_depth"),
+        ("A5_NoFiLM Shift+CRC vs Post-Hoc Equal-Width (Late_CVaR_5pct)", "nf_eq_post_depth"),
+    ):
+        pt_c, lo_c, hi_c = stratified_clustered_bootstrap_cvar5_diff(store["nf_shift_depth"], store[kb], n_boot=10000, seed=20261206)
+        boot_rows.append({"Contrast": cname, "N_Independent_Engines": total_engines, "N_Boot": 10000, "Seed": 20261206, "Macro_Diff": pt_c, "CI95_Lo": lo_c, "CI95_Hi": hi_c})
 
     df_boot = pd.DataFrame(boot_rows)
     df_sh = pd.DataFrame(shift_rows)

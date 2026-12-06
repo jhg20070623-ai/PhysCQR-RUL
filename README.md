@@ -1,42 +1,52 @@
-# PhysCQR-RUL
+# PhysCQR-RUL: Physics-Guided Quantile Regression with Gas-Path Topology and Asymmetric Risk Calibration for Turbofan RUL Prediction
 
-**Physics-Guided Quantile Regression with Gas-Path Topology and Shift-Aware Risk Calibration for Turbofan Remaining Useful Life Prediction**
+Official reproducible code, engine-level split manifests, aggregated experimental tables, and figures for the manuscript *"Physics-Guided Quantile Regression with Gas-Path Topology and Asymmetric Risk Calibration for Turbofan Remaining Useful Life Prediction"* (V3.1.1, prepared for submission to *Engineering Applications of Artificial Intelligence*, Elsevier).
 
-This repository archives the frozen experimental source code, engine-level split manifests, aggregated multi-seed results, cross-domain / sensor-fault audit outputs, and publication figures for the *Reliability Engineering & System Safety (RESS)* manuscript.
+## Experimental Scope (340 Total Runs + Zero-Retraining Audits)
+
+All C-MAPSS experiments use a strictly zero-leakage, engine-level split protocol (`65%` train / `15%` validation / `20%` calibration) across 4 subsets (`FD001`–`FD004`) and 5 fixed random seeds (`42, 102, 202, 302, 402`), with training-only regime normalization:
+
+- **Gate-4 (`200` runs)**: 10 internal inverted-Transformer ablation variants (`A0`–`A7`, `A1_RandTopo`, `A5_NoFiLM`) with identical shared backbone initialization across `FD001`–`FD004` × 5 seeds.
+- **Gate-6A (`80` runs)**: 4 protocol-matched external PHM baselines (`BiLSTM`, `CNN1D-Attn`, `TCN`, `PatchTST`) under the exact same 20 engine splits, 25-epoch budget, and ordered 3-quantile head.
+- **Gate-6B (`60` runs)**: External benchmark validation on NASA N-CMAPSS (`DS02` and `DS03`, Arias Chao et al., 2021) across 6 models (`Ext_TCN`, `A0`, `A1_RandTopo`, `A1_SoftGasBias`, `A3_TwoSidedPhys`, `A5_NoFiLM`) × 5 seeds under an adapted small-sample cycle-level protocol (`18` tokens, `W=15`, `80` epochs, window-level two-tailed quantile calibration).
+- **Gate-5, Gate-5B, and Gate-7 (Zero-Retraining Audits)**:
+  - Equal-width UQ decomposition (both inductive and post-hoc symmetric baselines) and finite-sample Conformal Risk Control (CRC) feasibility sweep (`alpha_risk` ∈ `{0.02, 0.05, 0.10}`).
+  - Zero-shot cross-domain transfer (`FD001→FD002`, `FD001→FD003`, `FD003→FD004`) and sequence-level Hampel/MAD Sensor Guard stress tests (`spike_15`, `drift_20`, `dropout_20`).
+  - Causal post-processing controls on frozen `A0` (`EMA 0.3/0.5`, `1D Causal Kalman`, `Hard Causal RateLimiter`) vs. training-time `A5_NoFiLM`.
+  - Leakage-free 5-way shift-probe ablation (`Fixed_Padding_CalMean` computed strictly from calibration-set mean shift).
+  - Stratified engine-clustered paired Bootstrap (`707` independent C-MAPSS test engines, `B = 10,000`, seed `20261206`, preserving within-engine 5-seed correlation) for `Late_Warn`, `Late_Depth`, `Late_CVaR_5pct`, `MSE`, and `RMSE`.
+  - Full 20-checkpoint (`4 subsets × 5 seeds`) sensor occlusion sensitivity on frozen `A5_NoFiLM` (`Early: RUL > 60` vs. `Near-Failure: RUL <= 30`).
 
 ## Repository Structure
 
-- `src/physcqr_rul_v6_2_gate4.py`: Frozen Gate-4 training & evaluation pipeline (SHA-256: `c8e62e042a9e277de19f6d85f3a3339ae0b706f7177516af9671331e22fe6cc7`), covering 10 ablation variants (`A0`–`A7`, `A1_RandTopo`, `A5_NoFiLM`) across NASA C-MAPSS `FD001`–`FD004` and 5 random seeds (`42, 102, 202, 302, 402`; 200 model runs total).
-- `src/inference_only_gate5.py`: Frozen Gate-5 inference-only audit script for 5-seed A5 uncertainty decomposition, CRC risk-target sensitivity (`0.02, 0.05, 0.10`), sequence-level sensor fault stress testing (`spike_15`, `drift_20`, `dropout_20`; Guard OFF/ON), and zero-shot cross-domain transfer (`FD001->FD002`, `FD001->FD003`, `FD003->FD004`).
-- `src/analyze_gate4_cross_subset.py`: Cross-subset statistical aggregation, paired seed contrast analysis, and figure generation script.
-- `src/gate4_smoke_test.py`: Automated verification suite (topology rewiring, shared parameter initialization, exact finite-sample conformal quantile, pure-inductive equal-width calibration).
-- `results/gate4/`: Complete 200-row main table (`combined_gate4_main_200rows.csv`), subset & macro summaries, paired contrasts, stage-matched diagnostics, Excel workbook (`Gate4_cross_subset_tables.xlsx`), 4 subset `run_manifest_*.json` files, and all 20 engine-level `split_manifests/`.
-- `results/gate5/`: Complete Gate-5 UQ decomposition, Sensor Guard audit, cross-domain metrics, source-normalizer clipping diagnostics, and `GATE5_RESULTS_AUDIT_20261204.md`.
-- `figures/`: Publication figures (`fig1`–`fig5`).
-- `docs/`: Formal protocol amendment record (`GATE4_PROTOCOL_AMENDMENT_20261203.md`) and full cross-subset results analysis (`SCI_results_analysis_20261204.md`).
-
-## Dataset
-
-The NASA C-MAPSS Turbofan Engine Degradation Simulation dataset (`FD001`–`FD004`) is publicly available from the [NASA Open Data Portal](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data) (and mirrored on Kaggle as `behrad3d/nasa-cmaps`). Raw C-MAPSS text files are not redistributed here.
-
-## Quick Start
-
-```bash
-pip install -r requirements.txt
-
-# 1. Run automated verification suite
-python src/gate4_smoke_test.py
-
-# 2. Reproduce a subset (e.g., FD001 across all 5 seeds and 10 variants)
-python src/physcqr_rul_v6_2_gate4.py \
-  --data_dir /path/to/CMAPSSData \
-  --output_dir ./outputs_FD001 \
-  --subsets FD001 \
-  --seeds 42,102,202,302,402 \
-  --epochs_stage1 20 --epochs_stage2 5 \
-  --no_mc25 --no_uq_guard
+```text
+├── scripts/
+│   ├── physcqr_rul_v6_2_gate4.py        # Frozen Gate-4 core training & calibration pipeline
+│   ├── gate5b_v3_evidence_audit.py      # Gate-5B causal post-processing & A5_NoFiLM UQ audit
+│   ├── gate6a_external_baselines.py     # Gate-6A 4 external PHM baselines (80 runs)
+│   ├── gate6b_ncmapss.py                # Gate-6B NASA N-CMAPSS DS02/DS03 pipeline (60 runs)
+│   └── gate7_clustered_audit.py         # Gate-7 707-engine clustered bootstrap (B=10,000) & 20-ckpt occlusion
+├── splits/                              # 20 frozen engine-level split manifests (FD001-FD004 x 5 seeds)
+├── results/
+│   ├── gate4/                           # 200-run internal ablation tables & diagnostics
+│   ├── gate5/                           # Equal-width UQ, CRC sensitivity, transfer & Sensor Guard CSVs
+│   ├── gate5b_v3_audit/                 # Causal post-processing & A5_NoFiLM UQ CSVs
+│   ├── gate6a_external/                 # Combined 280-row C-MAPSS external vs. internal summaries
+│   ├── gate6b_ncmapss/                  # 60-row NASA N-CMAPSS DS02/DS03 results & manifest
+│   └── gate7_submission_audit/          # Clustered bootstrap (B=10,000), cal-mean shift ablation & 20-ckpt occlusion
+└── figures/
+    ├── fig1_A5_vs_A0_RMSE.png
+    ├── fig2_A5_vs_A0_RiseMVR.png
+    ├── fig3_A5_vs_A0_RateEnvVR.png
+    ├── fig4_topology_paired_delta.png
+    ├── fig5_coverage_width_tradeoff.png
+    ├── fig6_external_baselines_macro.png
+    ├── fig7_causal_postproc_and_shift_ablation.png
+    ├── fig8_occlusion_sensitivity_sensors.png
+    └── fig9_ncmapss_independent_validation.png
 ```
 
-## License
+## Archive & Availability Policy
 
-Released under the [MIT License](LICENSE).
+- **Publicly archived here**: All frozen training/audit scripts, 20 C-MAPSS engine-level split manifests, aggregated experimental CSVs across all 340 runs, and publication figures (`fig1`–`fig9`) under the MIT License.
+- **Not stored in this public repository**: The submitted manuscript PDF and journal Cover Letter (submitted via the Elsevier editorial portal) and large raw model checkpoint binaries. Frozen C-MAPSS checkpoints are available from the corresponding author upon reasonable request; N-CMAPSS Gate-6B checkpoints were not archived after summary extraction.
