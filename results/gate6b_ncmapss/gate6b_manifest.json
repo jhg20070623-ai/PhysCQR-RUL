@@ -1,0 +1,19 @@
+{
+  "version": "v6.2_gate6b_ncmapss",
+  "timestamp_utc": "2026-12-06T09:00:04Z",
+  "source_sha256": "c374edd1d975b8296b1625315b3467f1fe1a15560ab6584b97df85fd317e9a8e",
+  "datasets": [
+    "DS02",
+    "DS03"
+  ],
+  "seeds": [
+    42,
+    102,
+    202,
+    302,
+    402
+  ],
+  "epochs": 80,
+  "window_size": 15,
+  "total_wall_sec": 1210.36
+}
